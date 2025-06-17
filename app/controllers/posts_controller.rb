@@ -5,7 +5,7 @@ class PostsController < ApplicationController
   end
 
   def create
-    post = Post.new(
+    post = Post.create(
       title: params[:title],
       body: params[:body],
       image: params[:image],
@@ -23,7 +23,7 @@ class PostsController < ApplicationController
   end
 
   def update
-    post = Post.find_by(id: params[:id])
+    post = Post.where(name: params[:name])
     post.title = params[:title] || post.title
     post.body = params[:body] || post.body
     post.image = params[:image] || post.image
